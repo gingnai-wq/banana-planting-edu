@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="สื่อการเรียนรู้แบบปฏิสัมพันธ์ เรื่อง อัลกอริทึมการปลูกกล้วย สำหรับนักเรียนชั้นประถมศึกษาปีที่ 4">
+  <title>กล้วยหรรษา! เรียนรู้อัลกอริทึมฉบับการปลูกกล้วย 🍌</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+  
+  <!-- Background Elements -->
+  <div class="bg-circle circle-yellow"></div>
+  <div class="bg-circle circle-green"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <span class="emoji-spin">🍌</span>
+        <h1>กล้วยหรรษา!</h1>
+        <span class="badge">ป.4</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-tab="lesson" id="btn-tab-lesson"><i class="fa-solid fa-book-open"></i> 📖 เรียนรู้กล้วยๆ</button>
+        <button class="nav-btn" data-tab="game" id="btn-tab-game"><i class="fa-solid fa-puzzle-piece"></i> 🧩 เกมสร้างโค้ด</button>
+        <button class="nav-btn" data-tab="simulator" id="btn-tab-simulator"><i class="fa-solid fa-seedling"></i> 🌱 เครื่องจำลองการโต</button>
+        <button class="nav-btn" data-tab="quiz" id="btn-tab-quiz"><i class="fa-solid fa-graduation-cap"></i> 📝 แบบทดสอบแสนสนุก</button>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="เปลี่ยนธีม">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="sound-toggle" id="sound-toggle" aria-label="เปิดปิดเสียงบรรยาย" title="เปิด/ปิดเสียงบรรยายอัตโนมัติ">
+        <i class="fa-solid fa-volume-high"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container">
+    
+    <!-- ================= LESSON TAB ================= -->
+    <section id="tab-lesson" class="tab-content active">
+      <div class="hero-section">
+        <div class="hero-text">
+          <h2>มาทำความรู้จักกับ <span>"อัลกอริทึม"</span> กันเถอะเด็กๆ! <button class="btn-speak" data-text="มาทำความรู้จักกับ อัลกอริทึม กันเถอะเด็กๆ!"><i class="fa-solid fa-volume-high"></i></button></h2>
+          <p>สงสัยไหมว่า... คอมพิวเตอร์คิดได้อย่างไร? หรือเราจะปลูกต้นกล้วยอย่างไรให้ได้ผลอร่อยๆ? ความจริงแล้ว ทุกอย่างมี "ขั้นตอนวิธี" หรือที่พี่คอมพิวเตอร์เรียกว่า <strong>"อัลกอริทึม" (Algorithm)</strong> นั่นเองจ้า! <button class="btn-speak" data-text="สงสัยไหมว่า คอมพิวเตอร์คิดได้อย่างไร หรือเราจะปลูกต้นกล้วยอย่างไรให้ได้ผลอร่อยๆ ความจริงแล้ว ทุกอย่างมี ขั้นตอนวิธี หรือที่พี่คอมพิวเตอร์เรียกว่า อัลกอริทึม นั่นเองจ้า"><i class="fa-solid fa-volume-high"></i></button></p>
+          <div class="action-cards-container">
+            <div class="mini-card green">
+              <i class="fa-solid fa-list-ol"></i>
+              <h4>1. ลำดับ (Sequence)</h4>
+              <p>ทำทีละสเต็ป จากบนลงล่าง ห้ามข้ามนะ!</p>
+            </div>
+            <div class="mini-card yellow">
+              <i class="fa-solid fa-code-branch"></i>
+              <h4>2. เงื่อนไข (Selection)</h4>
+              <p>ถ้า... ดินแห้ง ให้รดน้ำ ถ้าไม่แห้ง... ไม่ต้องรด!</p>
+            </div>
+            <div class="mini-card blue">
+              <i class="fa-solid fa-rotate-left"></i>
+              <h4>3. วนซ้ำ (Loop)</h4>
+              <p>ทำซ้ำๆ เช่น พรวนดินและใส่ปุ๋ยทุกสัปดาห์</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-graphic">
+          <div class="banana-cartoon-container">
+            <div class="cartoon-banana" id="cartoon-banana-mascot">
+              <div class="banana-body"></div>
+              <div class="banana-face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="smile"></div>
+              </div>
+              <div class="banana-leaf-cap"></div>
+            </div>
+            <div class="mascot-bubble">
+              สวัสดีคร้าบ! ผม "พี่กล้วยหอม" จะพาเด็กๆ ไปศึกษาอัลกอริทึมการปลูกกล้วยกันนะ!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h3>🌱 อัลกอริทึมการปลูกกล้วยเกี่ยวข้องกับวิชาคำนวณอย่างไร? <button class="btn-speak" data-text="อัลกอริทึมการปลูกกล้วยเกี่ยวข้องกับวิชาคำนวณอย่างไร"><i class="fa-solid fa-volume-high"></i></button></h3>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card glass shadow-sm">
+          <div class="info-header">
+            <span class="icon bg-green"><i class="fa-solid fa-list-ol"></i></span>
+            <h3>1. ทำงานเป็นลำดับ (Sequence) <button class="btn-speak" data-text="ทำงานเป็นลำดับ ซีเควนซ์ ขั้นตอนมีดังนี้ หนึ่ง ขุดดินลึกประมาณ สามสิบ เซนติเมตร สอง โรยปุ๋ยรองก้นหลุม สาม วางหน่อกล้วยลงหลุม สี่ กลบดินรอบโคนต้น ห้า รดน้ำตามทันที"><i class="fa-solid fa-volume-high"></i></button></h3>
+          </div>
+          <p>ลองคิดดูสิ! ถ้าเราอยากได้ต้นกล้วยสวยๆ เราจะเอากล้วยใส่ลงหลุมก่อนแล้วค่อยขุดดินได้ไหม? <strong>ไม่ได้แน่นอน!</strong> เราต้องเริ่มจาก:</p>
+          <ul class="lesson-steps">
+            <li><span class="step-num">1</span> ขุดดินลึกประมาณ 30 เซนติเมตร</li>
+            <li><span class="step-num">2</span> โรยปุ๋ยรองก้นหลุมเพื่อให้ต้นกล้วยมีสารอาหาร</li>
+            <li><span class="step-num">3</span> วางหน่อกล้วยลงตรงกลางหลุมเบาๆ</li>
+            <li><span class="step-num">4</span> กลบดินและกดเบาๆ รอบโคนต้น</li>
+            <li><span class="step-num">5</span> รดน้ำตามทันทีให้ชุ่มชื่น</li>
+          </ul>
+        </div>
+
+        <div class="info-card glass shadow-sm">
+          <div class="info-header">
+            <span class="icon bg-blue"><i class="fa-solid fa-rotate-left"></i></span>
+            <h3>2. ดูแลแบบวนซ้ำ (Loop) <button class="btn-speak" data-text="ดูแลแบบวนซ้ำ ลูป สิ่งที่ต้องทำซ้ำทุกๆ สัปดาห์ ได้แก่ หนึ่ง รดน้ำให้ดินชุ่มชื้นพอเหมาะ สอง ถอนหญ้าหรือวัชพืชรอบๆ ต้น สาม ตรวจดูศัตรูพืชและแมลง"><i class="fa-solid fa-volume-high"></i></button></h3>
+          </div>
+          <p>ต้นกล้วยไม่ได้โตในวันเดียว! เราต้องทำกิจกรรมดูแลซ้ำๆ ทุกสัปดาห์ จนกว่ามันจะเติบโต:</p>
+          <div class="loop-box">
+            <div class="loop-header"><i class="fa-solid fa-repeat"></i> วนซ้ำทุกสัปดาห์:</div>
+            <div class="loop-body">
+              <p><i class="fa-solid fa-droplet text-blue"></i> รดน้ำให้ดินชุ่มชื้นพอเหมาะ</p>
+              <p><i class="fa-solid fa-shrub text-green"></i> ถอนหญ้าหรือวัชพืชรอบๆ ต้น</p>
+              <p><i class="fa-solid fa-leaf text-yellow"></i> ตรวจดูศัตรูพืชและแมลง</p>
+            </div>
+          </div>
+          <p class="mt-3">นี่คือการทำงานแบบ **วนซ้ำ (Iteration/Loop)** จนกว่าจะบรรลุเป้าหมาย (ต้นกล้วยโตเต็มที่)</p>
+        </div>
+
+        <div class="info-card glass shadow-sm wide-card">
+          <div class="info-header">
+            <span class="icon bg-yellow"><i class="fa-solid fa-code-branch"></i></span>
+            <h3>3. ตัดสินใจด้วยเงื่อนไข (Selection / If-Else) <button class="btn-speak" data-text="การตัดสินใจด้วยเงื่อนไข หนึ่ง ถ้า ดินแห้งมาก ให้รดน้ำเพิ่มเป็นพิเศษ สอง ถ้า กล้วยสุกสีเหลืองทอง ให้ตัดเก็บเกี่ยวทันที สาม มิฉะนั้น ให้รอคอยและรดน้ำต่อไป"><i class="fa-solid fa-volume-high"></i></button></h3>
+          </div>
+          <div class="selection-grid">
+            <div class="selection-col">
+              <div class="condition-badge if-badge">ถ้า (IF) ดินแห้งมาก</div>
+              <div class="action-result"><i class="fa-arrow-right fa-solid"></i> ให้รดน้ำเพิ่มเป็นพิเศษ 💧</div>
+            </div>
+            <div class="selection-col">
+              <div class="condition-badge if-badge">ถ้า (IF) กล้วยสุกสีเหลืองทอง</div>
+              <div class="action-result"><i class="fa-arrow-right fa-solid"></i> ตัดเครือกล้วยไปทานได้เลย! 🍌</div>
+            </div>
+            <div class="selection-col">
+              <div class="condition-badge else-badge">มิฉะนั้น (ELSE)</div>
+              <div class="action-result"><i class="fa-arrow-right fa-solid"></i> รอคอยและรดน้ำต่อไป ⏳</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="cta-banner shadow-md">
+        <h3>เรียนรู้ทฤษฎีแล้ว มาลองเล่นเกมสร้างโค้ดด้วยกันเลย!</h3>
+        <button class="play-btn-pulse" onclick="document.getElementById('btn-tab-game').click();">
+          ไปลองเล่นเกมกัน! <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= GAME TAB ================= -->
+    <section id="tab-game" class="tab-content">
+      <div class="game-intro">
+        <h2>🧩 เกมประกอบคำสั่งอัลกอริทึมการปลูกกล้วย</h2>
+        <p>ช่วยพี่กล้วยหอมเรียงลำดับบล็อกคำสั่งด้านซ้าย ไปใส่ในกล่องรหัสโปรแกรมด้านขวาให้เรียงลำดับขั้นตอนได้อย่างถูกต้องกันเถอะครับ!</p>
+      </div>
+
+      <div class="game-container-layout">
+        <!-- Available Blocks Box -->
+        <div class="blocks-pool-card glass">
+          <h3><i class="fa-solid fa-cubes"></i> บล็อกคำสั่งปลูกกล้วย</h3>
+          <p class="sub-instructions">คลิกที่บล็อกเพื่อนำไปเขียนโปรแกรมด้านขวา</p>
+          <div class="blocks-container" id="blocks-pool">
+            <!-- Game blocks generated by JS -->
+          </div>
+        </div>
+
+        <!-- Target Program Box -->
+        <div class="program-workspace-card glass">
+          <div class="workspace-header">
+            <h3><i class="fa-solid fa-terminal"></i> โปรแกรมปลูกกล้วยของฉัน</h3>
+            <button class="clear-btn" id="btn-clear-workspace"><i class="fa-solid fa-trash-can"></i> ล้างทั้งหมด</button>
+          </div>
+          <div class="workspace-slots" id="program-workspace">
+            <!-- Drop blocks here / empty state -->
+            <div class="workspace-empty-state">
+              <i class="fa-regular fa-folder-open"></i>
+              <p>ยังไม่มีคำสั่งในโปรแกรมของคุณ<br>คลิกบล็อกจากฝั่งซ้ายเพื่อเพิ่มเลยจ้า!</p>
+            </div>
+          </div>
+          <div class="workspace-actions">
+            <button class="run-btn" id="btn-run-program"><i class="fa-solid fa-play"></i> รันอัลกอริทึมเพื่อปลูกกล้วย!</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback Modal / Panel -->
+      <div class="game-feedback-card glass hide" id="game-feedback">
+        <div class="feedback-icon" id="feedback-icon-container">
+          <i class="fa-solid fa-check-circle text-green"></i>
+        </div>
+        <div class="feedback-text">
+          <h3 id="feedback-title">ยินดีด้วยจ้าเด็กๆ!</h3>
+          <p id="feedback-msg">คุณเรียงอัลกอริทึมได้ถูกต้องสมบูรณ์แบบมาก ไปดูต้นกล้วยโตกันเลย!</p>
+          <button class="next-step-btn" id="btn-go-to-simulator">ไปที่ระบบจำลองการเติบโต <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SIMULATOR TAB ================= -->
+    <section id="tab-simulator" class="tab-content">
+      <div class="simulator-intro">
+        <h2>🌱 เครื่องจำลองขั้นตอนการเจริญเติบโตของกล้วย</h2>
+        <p>รันโปรแกรมหรือกดจำลองกระบวนการเพื่อเฝ้ามองต้นกล้วยเติบโตไปทีละขั้นตอน!</p>
+      </div>
+
+      <div class="simulator-layout">
+        <!-- Visualization Area -->
+        <div class="sim-view-card glass">
+          <div class="sim-sky">
+            <div class="sun"></div>
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="water-droplets" id="droplets-container"></div>
+          </div>
+          <div class="sim-garden">
+            <!-- Soil and plant graphic using custom SVGs and CSS states -->
+            <div class="soil-bed">
+              <div class="soil-hole hide" id="soil-hole"></div>
+              <div class="banana-plant stage-0" id="banana-plant">
+                <!-- Sucker stage SVG markup -->
+                <svg viewBox="0 0 100 100" class="plant-svg" id="plant-svg">
+                  <!-- JS will replace or modify this based on growth stage -->
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="growth-stage-indicator" id="stage-indicator">
+            ระยะที่ 0: ดินว่างเปล่า
+          </div>
+        </div>
+
+        <!-- Controls Area -->
+        <div class="sim-controls-card glass">
+          <h3>🎮 แผงควบคุม</h3>
+          <p>คุณสามารถกดจำลองทีละขั้นตอน หรือดูการเจริญเติบโตของกล้วยแบบอัตโนมัติ</p>
+          
+          <div class="sim-buttons">
+            <button class="sim-btn bg-yellow" id="btn-sim-reset"><i class="fa-solid fa-rotate-left"></i> เริ่มต้นใหม่</button>
+            <button class="sim-btn bg-green" id="btn-sim-step"><i class="fa-solid fa-forward-step"></i> ก้าวทีละขั้น</button>
+            <button class="sim-btn bg-blue" id="btn-sim-play"><i class="fa-solid fa-play"></i> รันอัตโนมัติ</button>
+          </div>
+
+          <div class="instruction-timeline">
+            <h4>คำสั่งปัจจุบันที่ทำงาน:</h4>
+            <div class="active-instruction-box" id="active-instruction">
+              <i class="fa-solid fa-info-circle"></i> กดปุ่ม "รันอัตโนมัติ" เพื่อเริ่มปลูกกล้วย
+            </div>
+            
+            <div class="stages-progress-bar">
+              <div class="progress-indicator" id="stages-progress" style="width: 0%"></div>
+              <div class="dot active" data-stage="0" title="เตรียมดิน"></div>
+              <div class="dot" data-stage="1" title="ปลูกหน่อกล้วย"></div>
+              <div class="dot" data-stage="2" title="รดน้ำบำรุง"></div>
+              <div class="dot" data-stage="3" title="ออกใบและปลี"></div>
+              <div class="dot" data-stage="4" title="ออกผลกล้วย"></div>
+              <div class="dot" data-stage="5" title="เก็บเกี่ยวสำเร็จ"></div>
+            </div>
+            <div class="stages-labels">
+              <span>ดินว่างเปล่า</span>
+              <span>ปลูก</span>
+              <span>รดน้ำ</span>
+              <span>กล้วยโต</span>
+              <span>กล้วยสุก</span>
+              <span>เก็บเกี่ยว</span>
+            </div>
+          </div>
+
+          <div class="educational-tip" id="simulator-tip">
+            <strong>💡 เคล็ดลับน่ารู้:</strong> การปลูกกล้วยตามอัลกอริทึมที่ถูกต้องจะช่วยให้กล้วยเติบโตได้ดีและไม่เฉาตายนะจ๊ะ!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUIZ TAB ================= -->
+    <section id="tab-quiz" class="tab-content">
+      <div class="quiz-intro">
+        <h2>📝 แบบทดสอบความรู้อัลกอริทึมการปลูกกล้วย</h2>
+        <p>มาทดสอบความจำและความเข้าใจกันว่าเด็กๆ เรียนรู้เรื่องอัลกอริทึมและการปลูกกล้วยไปเก่งแค่ไหนแล้ว!</p>
+      </div>
+
+      <div class="quiz-container-card glass shadow-md" id="quiz-wrapper">
+        
+        <!-- Quiz Home screen -->
+        <div class="quiz-screen active" id="quiz-screen-start">
+          <div class="quiz-decor">
+            <i class="fa-solid fa-trophy yellow-trophy"></i>
+          </div>
+          <h3>พร้อมทำแบบทดสอบหรือยังจ๊ะ?</h3>
+          <p>แบบทดสอบมีทั้งหมด 5 ข้อ เมื่อทำถูกต้องจะได้รับคะแนนสะสมและรับเหรียญรางวัลพิเศษ!</p>
+          <button class="quiz-action-btn" id="btn-start-quiz">เริ่มทำแบบทดสอบเลย! <i class="fa-solid fa-circle-play"></i></button>
+        </div>
+
+        <!-- Quiz Question Screen -->
+        <div class="quiz-screen" id="quiz-screen-question">
+          <div class="quiz-header-status">
+            <span class="quiz-progress-text" id="quiz-question-number">ข้อที่ 1 จาก 5</span>
+            <div class="quiz-progress-bar-bg">
+              <div class="quiz-progress-bar-fill" id="quiz-progressbar" style="width: 20%;"></div>
+            </div>
+            <span class="quiz-score-badge"><i class="fa-solid fa-star text-yellow animate-pulse"></i> คะแนน: <span id="quiz-current-score">0</span></span>
+          </div>
+
+          <div class="quiz-question-container">
+            <h3 id="quiz-question-text">คำถามจะแสดงที่นี่?</h3>
+          </div>
+
+          <div class="quiz-options-container" id="quiz-options">
+            <!-- Option buttons generated dynamically -->
+          </div>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div class="quiz-screen" id="quiz-screen-result">
+          <div class="result-celebration" id="result-icon-container">
+            <!-- Dynamic medal/cup based on score -->
+          </div>
+          <h2 id="result-title">สุดยอดมากจ้า!</h2>
+          <p id="result-summary">เด็กๆ ตอบคำถามได้ถูกต้อง 4 จาก 5 ข้อ</p>
+          
+          <div class="achievement-badge-container" id="achievement-badge">
+            <!-- Medal label -->
+          </div>
+
+          <div class="result-actions">
+            <button class="quiz-action-btn secondary" id="btn-restart-quiz"><i class="fa-solid fa-arrows-rotate"></i> ลองทำใหม่อีกครั้ง</button>
+            <button class="quiz-action-btn" onclick="document.getElementById('btn-tab-lesson').click();"><i class="fa-solid fa-house"></i> กลับไปหน้าเรียนรู้</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <p>© 2026 สื่อการสอนแบบปฏิสัมพันธ์ เรื่อง อัลกอริทึมการปลูกกล้วย (ชั้น ป.4) | พัฒนาเพื่อให้ใช้งานง่ายบนคลัง GitHub & GitHub Pages</p>
+      <div class="footer-links">
+        <a href="README.md" target="_blank"><i class="fa-solid fa-circle-info"></i> คู่มือสำหรับคุณครู (README)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>
