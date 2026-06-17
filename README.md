@@ -43,6 +43,84 @@
 
 ---
 
+## 📊 ระบบเก็บคะแนนและส่งงานอัตโนมัติ (สแกนปุ๊บบันทึกปั๊บ)
+
+สื่อการสอนนี้ได้รับการติดตั้ง **ระบบบันทึกคะแนนอัตโนมัติ** ที่ช่วยให้คุณครูสามารถเก็บคะแนนสอบ 5 ข้อ (ข้อละ 1 คะแนน เต็ม 5 คะแนน) ของนักเรียนเข้าสู่ Google Sheets ของคุณครูได้โดยตรง โดยนักเรียนจะกรอก ชื่อ-นามสกุล, ห้องเรียน และเลขที่ ก่อนเริ่มทำแบบทดสอบ และเมื่อทำแบบทดสอบเสร็จสิ้น ระบบจะสร้าง **QR Code** ที่รวมข้อมูลเหล่านี้ไว้ ครูเพียงใช้โทรศัพท์มือถือสแกน QR Code ผลคะแนนจะบันทึกลงในไฟล์ของครูทันทีโดยไม่ต้องพิมพ์กรอกเองเลยครับ!
+
+### ขั้นตอนการจัดตั้งระบบเก็บคะแนนของคุณครู:
+1. **สร้างตารางเก็บคะแนน**:
+   - เปิด [Google Sheets](https://sheets.google.com/) แล้วสร้างชีตว่างเปล่าขึ้นมาใหม่ 1 ไฟล์
+2. **เปิดระบบเขียนสคริปต์**:
+   - ไปที่เมนู **ส่วนขยาย (Extensions)** > **Apps Script**
+3. **คัดลอกและวางโค้ด**:
+   - นำโค้ด Apps Script (ซึ่งสามารถกดคัดลอกจาก **ปุ่มตั้งค่าของคุณครู** ในหน้าเว็บสื่อการสอนได้โดยตรง หรือใช้โค้ดด้านล่างนี้) ไปวางทับโค้ดเดิมทั้งหมดในหน้าต่างสคริปต์:
+     ```javascript
+     function doGet(e) {
+       var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+       var name = e.parameter.name || "ไม่ระบุชื่อ";
+       var no = e.parameter.no || "-";
+       var room = e.parameter.room || "-";
+       var score = e.parameter.score || "0";
+       var timestamp = new Date();
+       
+       sheet.appendRow([timestamp, room, no, name, score + " / 5"]);
+       
+       var html = `
+         <!DOCTYPE html>
+         <html>
+         <head>
+           <meta charset="UTF-8">
+           <meta name="viewport" content="width=device-width, initial-scale=1.0">
+           <title>บันทึกคะแนนสำเร็จ</title>
+           <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+           <style>
+             body { font-family: 'Sarabun', 'Mitr', sans-serif; background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; color: #2e7d32; }
+             .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; max-width: 400px; width: 90%; border-top: 8px solid #2ecc71; }
+             .success-icon { font-size: 50px; color: #2ecc71; margin-bottom: 15px; }
+             h2 { font-family: 'Mitr', sans-serif; margin-top: 0; color: #1b5e20; }
+             .student-details { background-color: #f1f8e9; padding: 15px; border-radius: 12px; text-align: left; margin: 20px 0; font-size: 0.95rem; color: #33691e; }
+             .student-details p { margin: 6px 0; }
+             .score-box { font-size: 3rem; font-weight: bold; color: #ffb300; margin: 15px 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.05); }
+             .footer-note { font-size: 0.8rem; color: #757575; margin-top: 20px; }
+           </style>
+         </head>
+         <body>
+           <div class="container">
+             <div class="success-icon">🎉</div>
+             <h2>บันทึกคะแนนเรียบร้อยแล้ว!</h2>
+             <p>ระบบบันทึกคะแนนของนักเรียนเข้าระบบเก็บคะแนนเรียบร้อยแล้วจ้า</p>
+             <div class="student-details">
+               <p><strong>ห้องเรียน:</strong> ${room}</p>
+               <p><strong>เลขที่:</strong> ${no}</p>
+               <p><strong>ชื่อ-นามสกุล:</strong> ${name}</p>
+             </div>
+             <div class="score-box">${score} / 5</div>
+             <p>คะแนนที่ได้จากแบบทดสอบการปลูกกล้วย</p>
+             <div class="footer-note">คุณครูสามารถปิดหน้าต่างนี้ได้เลยจ้า</div>
+           </div>
+         </body>
+         </html>
+       `;
+       return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+     }
+     ```
+   - กดรูปแผ่นดิสก์เพื่อบันทึกโครงการสคริปต์
+4. **เปิดการปรับใช้งาน (Deploy) เป็นเว็บแอป**:
+   - คลิกที่ปุ่ม **การใช้งาน (Deploy)** > เลือก **การใช้งานใหม่ (New deployment)**
+   - คลิกไอคอนฟันเฟืองข้างหัวข้อ Select type แล้วเลือกเป็น **เว็บแอป (Web app)**
+   - ในช่อง **ผู้มีสิทธิ์เข้าถึง (Who has access)** ให้เลือกเป็น **ทุกคน (Anyone)** (สำคัญมาก หากไม่ตั้งค่านี้ โทรศัพท์ที่สแกนจะไม่สามารถบันทึกได้)
+   - กดปุ่ม **ปรับใช้ (Deploy)**
+   - รอการยืนยันตัวตน (หากระบบขอ ให้กดอนุญาตสิทธิ์การเข้าถึงบัญชีของตัวคุณครูเองเพื่อเซฟข้อมูลลงชีต)
+   - เมื่อ Deploy สำเร็จ ให้คัดลอก **URL เว็บแอป (Web App URL)** ที่ลงท้ายด้วย `/exec` เก็บไว้
+5. **การเชื่อมโยงระบบเข้ากับนักเรียน**:
+   - คุณครูสามารถนำลิงก์ดังกล่าวไปวางใน **แผงตั้งค่าคุณครู** ในหน้าทดสอบเพื่อบันทึกลงในเครื่องนั้นๆ
+   - หรือใช้วิธีที่สะดวกที่สุดคือการแชร์ลิงก์ให้เด็กๆ โดยเติม parameter ท้าย URL เช่น:
+     `https://gingnai-wq.github.io/banana-planting-edu/?form=คัดลอกลิงก์เว็บแอปคุณครูใส่ตรงนี้`
+     *ตัวอย่างเช่น:* `https://gingnai-wq.github.io/banana-planting-edu/?form=https://script.google.com/macros/s/AKfycb.../exec`
+     เมื่อนักเรียนคลิกผ่านลิงก์นี้ ทุกเครื่องจะพร้อมส่งข้อมูลหาชีตคุณครูคนเดียวกันโดยอัตโนมัติทันทีครับ!
+
+---
+
 ## 🎮 กิจกรรมในสื่อการสอนสำหรับเด็ก ป.4
 - **บทเรียนแสนสนุก**: อธิบายแนวคิดพร้อมตัวการ์ตูนพี่กล้วยหอมคอยให้คำแนะนำเมื่อเด็กๆ คลิกที่ตัวเขา
 - **เกมเขียนโค้ดลากวางบล็อก**: ให้นักเรียนจำลองตัวเป็นโปรแกรมเมอร์เรียงบล็อกคำสั่งปลูกกล้วย ( Scratch Style ) หากเรียงไม่ถูกต้อง จะมีคำใบ้แนะแนวทาง

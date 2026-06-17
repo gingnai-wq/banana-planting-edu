@@ -296,6 +296,25 @@
           </div>
           <h3>พร้อมทำแบบทดสอบหรือยังจ๊ะ?</h3>
           <p>แบบทดสอบมีทั้งหมด 5 ข้อ เมื่อทำถูกต้องจะได้รับคะแนนสะสมและรับเหรียญรางวัลพิเศษ!</p>
+          
+          <!-- Student Info Registration Form -->
+          <div class="student-info-form">
+            <div class="form-group">
+              <label for="input-student-name"><i class="fa-solid fa-user"></i> ชื่อ-นามสกุล ของนักเรียน:</label>
+              <input type="text" id="input-student-name" placeholder="เด็กชาย / เด็กหญิง ... (ระบุชื่อและนามสกุล)" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input-student-room"><i class="fa-solid fa-school"></i> ห้องเรียน:</label>
+                <input type="text" id="input-student-room" placeholder="เช่น ป.4/1" required />
+              </div>
+              <div class="form-group">
+                <label for="input-student-no"><i class="fa-solid fa-list-ol"></i> เลขที่:</label>
+                <input type="number" id="input-student-no" placeholder="เช่น 12" min="1" max="99" required />
+              </div>
+            </div>
+          </div>
+
           <button class="quiz-action-btn" id="btn-start-quiz">เริ่มทำแบบทดสอบเลย! <i class="fa-solid fa-circle-play"></i></button>
         </div>
 
@@ -328,6 +347,52 @@
           
           <div class="achievement-badge-container" id="achievement-badge">
             <!-- Medal label -->
+          </div>
+
+          <!-- QR Code Section -->
+          <div class="qr-code-section glass hide" id="qr-code-section">
+            <h4><i class="fa-solid fa-qrcode animate-pulse"></i> สแกนเพื่อส่งคะแนนเข้าสู่ระบบ</h4>
+            <div class="qr-code-wrapper" id="qr-code-image-container">
+              <!-- Image injected by JS -->
+            </div>
+            <p class="qr-code-note">ให้นักเรียนสแกนคิวอาร์โค้ดด้านบนนี้เพื่อบันทึกคะแนนเข้าสู่ระบบส่งงาน</p>
+          </div>
+
+          <!-- Teacher Settings Panel -->
+          <div class="teacher-config-card" id="teacher-config-card">
+            <button class="teacher-config-toggle-btn" id="btn-toggle-teacher-config">
+              <i class="fa-solid fa-gear"></i> สำหรับคุณครู: ตั้งค่าลิงก์ระบบส่งคะแนน
+            </button>
+            <div class="teacher-config-form hide" id="teacher-config-form">
+              <label for="input-teacher-url">ลิงก์ระบบรับคะแนน (เช่น ลิงก์ Google Sheets Web Webapp):</label>
+              <div class="input-group">
+                <input type="url" id="input-teacher-url" placeholder="https://script.google.com/macros/s/.../exec" />
+                <button class="save-config-btn" id="btn-save-teacher-config">บันทึก</button>
+              </div>
+              <p class="helper-text">💡 คำแนะนำ: ส่งลิงก์แชร์ให้นักเรียนโดยเติม <code>?form=ลิงก์ส่งคะแนนของคุณครู</code> ต่อท้ายเพื่อบังคับใช้ทุกเครื่องอัตโนมัติ</p>
+              
+              <!-- Google Sheets Apps Script integration guide -->
+              <div class="teacher-instructions">
+                <h5><i class="fa-solid fa-graduation-cap"></i> ระบบบันทึกคะแนนอัตโนมัติด้วย Google Sheets</h5>
+                <ol>
+                  <li>สร้างไฟล์ <b>Google Sheets</b> ใหม่ใน Google Drive ของคุณครู</li>
+                  <li>เปิด <b>ส่วนขยาย (Extensions)</b> &gt; <b>Apps Script</b></li>
+                  <li>ลบโค้ดเริ่มต้นออก แล้วคลิกปุ่มด้านล่างเพื่อคัดลอกโค้ดสคริปต์ไปวาง:</li>
+                </ol>
+                <div class="code-copy-container">
+                  <pre id="apps-script-code"></pre>
+                  <button class="copy-script-btn" id="btn-copy-script">
+                    <i class="fa-regular fa-copy"></i> คัดลอกโค้ดสคริปต์
+                  </button>
+                </div>
+                <ol start="4">
+                  <li>กดปุ่ม <b>การใช้งาน (Deploy)</b> &gt; <b>การใช้งานใหม่ (New deployment)</b></li>
+                  <li>เลือกประเภทเป็น <b>เว็บแอป (Web app)</b></li>
+                  <li>เลือก <b>ผู้มีสิทธิ์เข้าถึง (Who has access)</b> เป็น <b>ทุกคน (Anyone)</b> (สำคัญมาก!)</li>
+                  <li>กด <b>ปรับใช้ (Deploy)</b> แล้วคัดลอก <b>URL ของเว็บแอป</b> มาบันทึกในช่องด้านบน</li>
+                </ol>
+              </div>
+            </div>
           </div>
 
           <div class="result-actions">

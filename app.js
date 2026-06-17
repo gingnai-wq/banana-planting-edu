@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     quiz: {
       currentQuestionIndex: 0,
       score: 0,
+      studentInfo: { name: '', room: '', no: '' },
       questions: [
         {
           question: "คำว่า 'อัลกอริทึม' (Algorithm) ในทางคอมพิวเตอร์และวิทยาการคำนวณ หมายถึงอะไร?",
@@ -791,16 +792,85 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultSummary = document.getElementById('result-summary');
   const achievementBadge = document.getElementById('achievement-badge');
 
+  // ส่วนแสดงผล QR Code และตั้งค่าของคุณครู
+  const qrCodeSection = document.getElementById('qr-code-section');
+  const qrCodeImageContainer = document.getElementById('qr-code-image-container');
+  const btnToggleTeacherConfig = document.getElementById('btn-toggle-teacher-config');
+  const teacherConfigForm = document.getElementById('teacher-config-form');
+  const inputTeacherUrl = document.getElementById('input-teacher-url');
+  const btnSaveTeacherConfig = document.getElementById('btn-save-teacher-config');
+
+  // ดึงค่าลิงก์ระบบส่งคะแนนจาก URL Query Parameter (เช่น ?form=...) หรือจาก LocalStorage
+  const urlParams = new URLSearchParams(window.location.search);
+  let teacherSystemUrl = urlParams.get('form') || localStorage.getItem('banana_teacher_url') || '';
+
   function resetQuiz() {
     state.quiz.currentQuestionIndex = 0;
     state.quiz.score = 0;
     
+    const nameInput = document.getElementById('input-student-name');
+    const roomInput = document.getElementById('input-student-room');
+    const noInput = document.getElementById('input-student-no');
+    
+    if (nameInput) {
+      nameInput.value = state.quiz.studentInfo.name || '';
+      nameInput.classList.remove('input-error');
+    }
+    if (roomInput) {
+      roomInput.value = state.quiz.studentInfo.room || '';
+      roomInput.classList.remove('input-error');
+    }
+    if (noInput) {
+      noInput.value = state.quiz.studentInfo.no || '';
+      noInput.classList.remove('input-error');
+    }
+    
+    quizCurrentScore.textContent = "0 / 5 คะแนน";
     quizScreenStart.classList.add('active');
     quizScreenQuestion.classList.remove('active');
     quizScreenResult.classList.remove('active');
   }
 
   function startQuiz() {
+    const nameInput = document.getElementById('input-student-name');
+    const roomInput = document.getElementById('input-student-room');
+    const noInput = document.getElementById('input-student-no');
+    
+    if (nameInput) nameInput.classList.remove('input-error');
+    if (roomInput) roomInput.classList.remove('input-error');
+    if (noInput) noInput.classList.remove('input-error');
+    
+    const nameVal = nameInput ? nameInput.value.trim() : '';
+    const roomVal = roomInput ? roomInput.value.trim() : '';
+    const noVal = noInput ? noInput.value.trim() : '';
+    
+    let hasError = false;
+    
+    if (!nameVal) {
+      if (nameInput) nameInput.classList.add('input-error');
+      hasError = true;
+    }
+    if (!roomVal) {
+      if (roomInput) roomInput.classList.add('input-error');
+      hasError = true;
+    }
+    if (!noVal || isNaN(noVal) || parseInt(noVal) <= 0) {
+      if (noInput) noInput.classList.add('input-error');
+      hasError = true;
+    }
+    
+    if (hasError) {
+      playSound('wrong');
+      speakThai("กรุณากรอกข้อมูลของเด็กๆ ให้ครบถ้วนก่อนเริ่มทำแบบทดสอบนะคะ");
+      alert("กรุณากรอกข้อมูล (ชื่อ-นามสกุล, ห้องเรียน, เลขที่) ให้ถูกต้องครบถ้วนก่อนเริ่มทำแบบทดสอบจ้า");
+      return;
+    }
+    
+    // Save info
+    state.quiz.studentInfo.name = nameVal;
+    state.quiz.studentInfo.room = roomVal;
+    state.quiz.studentInfo.no = noVal;
+    
     playSound('click');
     quizScreenStart.classList.remove('active');
     quizScreenQuestion.classList.add('active');
@@ -817,7 +887,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const progressPercent = ((qIndex + 1) / state.quiz.questions.length) * 100;
     quizProgressbar.style.width = `${progressPercent}%`;
     
-    quizCurrentScore.textContent = state.quiz.score * 10;
+    quizCurrentScore.textContent = `${state.quiz.score} / 5 คะแนน`;
     quizQuestionText.innerHTML = `${questionData.question} <button class="btn-speak" data-text="${questionData.question}"><i class="fa-solid fa-volume-high"></i></button>`;
     speakThai(questionData.question);
     
@@ -853,7 +923,7 @@ document.addEventListener('DOMContentLoaded', () => {
       playSound('correct');
       state.quiz.score++;
       optionBtn.classList.add('correct');
-      quizCurrentScore.textContent = state.quiz.score * 10;
+      quizCurrentScore.textContent = `${state.quiz.score} / 5 คะแนน`;
     } else {
       playSound('wrong');
       optionBtn.classList.add('wrong');
@@ -880,7 +950,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const finalScore = state.quiz.score;
     const totalQuestions = state.quiz.questions.length;
     
-    resultSummary.textContent = `เด็กๆ ตอบคำถามได้ถูกต้อง ${finalScore} จาก ${totalQuestions} ข้อ (ได้คะแนน ${finalScore * 10} แต้ม)`;
+    resultSummary.textContent = `เด็กๆ ตอบคำถามได้ถูกต้อง ${finalScore} จาก ${totalQuestions} ข้อ (ได้คะแนน ${finalScore} จาก 5 คะแนน)`;
     
     let title = "";
     let icon = "";
@@ -909,6 +979,28 @@ document.addEventListener('DOMContentLoaded', () => {
     achievementBadge.innerHTML = badgeText;
     
     speakThai(title + " " + resultSummary.textContent);
+
+    // ==========================================
+    // ตรรกะสร้าง QR Code ส่งคะแนนเข้าระบบคุณครู
+    // ==========================================
+    if (teacherSystemUrl) {
+      // ต่อท้ายพารามิเตอร์คะแนนใน URL (เช่น ?score=...)
+      const separator = teacherSystemUrl.includes('?') ? '&' : '?';
+      const finalSubmissionUrl = `${teacherSystemUrl}${separator}room=${encodeURIComponent(state.quiz.studentInfo.room)}&no=${encodeURIComponent(state.quiz.studentInfo.no)}&name=${encodeURIComponent(state.quiz.studentInfo.name)}&score=${finalScore}`;
+      
+      // เรียกใช้ API ฟรีของ QRServer เพื่อสร้างภาพ QR Code แบบเรียลไทม์
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(finalSubmissionUrl)}`;
+      
+      qrCodeImageContainer.innerHTML = `
+        <img src="${qrApiUrl}" alt="QR Code สำหรับส่งคะแนน" style="max-width: 100%; height: auto;" />
+      `;
+      qrCodeSection.classList.remove('hide');
+    } else {
+      qrCodeSection.classList.add('hide');
+    }
+
+    // กรอกค่าลิงก์ปัจจุบันในฟอร์มคุณครู
+    inputTeacherUrl.value = teacherSystemUrl;
   }
 
   btnStartQuiz.addEventListener('click', startQuiz);
@@ -918,6 +1010,153 @@ document.addEventListener('DOMContentLoaded', () => {
     startQuiz();
   });
 
+  // ผูกการทำงานปุ่มเปิด/ปิด ตั้งค่าคุณครู
+  btnToggleTeacherConfig.addEventListener('click', () => {
+    playSound('click');
+    teacherConfigForm.classList.toggle('hide');
+  });
+
+  // ผูกการทำงานปุ่มบันทึกตั้งค่าคุณครู
+  btnSaveTeacherConfig.addEventListener('click', () => {
+    playSound('click');
+    const newUrl = inputTeacherUrl.value.trim();
+    teacherSystemUrl = newUrl;
+    localStorage.setItem('banana_teacher_url', newUrl);
+    alert("บันทึกลิงก์ระบบส่งคะแนนเรียบร้อยแล้วจ้า! \nระบบจะสร้าง QR Code อัตโนมัติให้นักเรียนสแกนส่งคะแนน");
+    
+    // อัปเดตการแสดงผลในหน้าจอทันทีถ้าเปิดหน้าผลควิซอยู่
+    if (quizScreenResult.classList.contains('active')) {
+      showQuizResults();
+    }
+  });
+
+  // Google Apps Script source code template for teachers
+  const appsScriptCodeString = `function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var name = e.parameter.name || "ไม่ระบุชื่อ";
+  var no = e.parameter.no || "-";
+  var room = e.parameter.room || "-";
+  var score = e.parameter.score || "0";
+  var timestamp = new Date();
+  
+  // จัดเรียงข้อมูล: วันที่-เวลา, ห้องเรียน, เลขที่, ชื่อ-นามสกุล, คะแนน
+  sheet.appendRow([timestamp, room, no, name, score + " / 5"]);
+  
+  var html = \`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>บันทึกคะแนนสำเร็จ</title>
+      <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+      <style>
+        body {
+          font-family: 'Sarabun', 'Mitr', sans-serif;
+          background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+          margin: 0;
+          color: #2e7d32;
+        }
+        .container {
+          background: white;
+          padding: 30px;
+          border-radius: 20px;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+          text-align: center;
+          max-width: 400px;
+          width: 90%;
+          border-top: 8px solid #2ecc71;
+        }
+        .success-icon {
+          font-size: 50px;
+          color: #2ecc71;
+          margin-bottom: 15px;
+        }
+        h2 {
+          font-family: 'Mitr', sans-serif;
+          margin-top: 0;
+          color: #1b5e20;
+        }
+        .student-details {
+          background-color: #f1f8e9;
+          padding: 15px;
+          border-radius: 12px;
+          text-align: left;
+          margin: 20px 0;
+          font-size: 0.95rem;
+          color: #33691e;
+        }
+        .student-details p {
+          margin: 6px 0;
+        }
+        .score-box {
+          font-size: 3rem;
+          font-weight: bold;
+          color: #ffb300;
+          margin: 15px 0;
+          text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        .footer-note {
+          font-size: 0.8rem;
+          color: #757575;
+          margin-top: 20px;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <div class="success-icon">🎉</div>
+        <h2>บันทึกคะแนนเรียบร้อยแล้ว!</h2>
+        <p>ระบบบันทึกคะแนนของนักเรียนเข้าระบบเก็บคะแนนเรียบร้อยแล้วจ้า</p>
+        
+        <div class="student-details">
+          <p><strong>ห้องเรียน:</strong> \\\${room}</p>
+          <p><strong>เลขที่:</strong> \\\${no}</p>
+          <p><strong>ชื่อ-นามสกุล:</strong> \\\${name}</p>
+        </div>
+        
+        <div class="score-box">\\\${score} / 5</div>
+        <p>คะแนนที่ได้จากแบบทดสอบการปลูกกล้วย</p>
+        
+        <div class="footer-note">คุณครูสามารถปิดหน้าต่างนี้ได้เลยจ้า</div>
+      </div>
+    </body>
+    </html>
+  \`;
+  
+  return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}`;
+
+  // แสดงโค้ดสคริปต์ Apps Script ในหน้าต่างของคุณครู
+  const codePre = document.getElementById('apps-script-code');
+  if (codePre) {
+    codePre.textContent = appsScriptCodeString;
+  }
+
+  // ผูกปุ่มคัดลอกสคริปต์
+  const btnCopyScript = document.getElementById('btn-copy-script');
+  if (btnCopyScript) {
+    btnCopyScript.addEventListener('click', () => {
+      playSound('click');
+      navigator.clipboard.writeText(appsScriptCodeString).then(() => {
+        btnCopyScript.innerHTML = '<i class="fa-solid fa-check-double"></i> คัดลอกสำเร็จ! ✔️';
+        btnCopyScript.style.borderColor = '#2ecc71';
+        btnCopyScript.style.color = '#27ae60';
+        setTimeout(() => {
+          btnCopyScript.innerHTML = '<i class="fa-regular fa-copy"></i> คัดลอกโค้ดสคริปต์';
+          btnCopyScript.style.borderColor = 'var(--primary-green)';
+          btnCopyScript.style.color = 'var(--primary-green-dark)';
+        }, 3000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+        alert('ไม่สามารถคัดลอกโค้ดได้โดยอัตโนมัติ กรุณาลากคลุมและคัดลอกด้วยตนเองนะจ๊ะ');
+      });
+    });
+  }
 
   // ==========================================================================
   // 7. Initial App Startup Call
