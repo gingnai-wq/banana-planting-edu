@@ -942,6 +942,159 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 2000);
   }
 
+  function drawCertificateCanvas(name, room, no, score, callback) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = 560;
+    const ctx = canvas.getContext('2d');
+
+    // 1. Draw background gradient
+    const grad = ctx.createLinearGradient(0, 0, 800, 560);
+    grad.addColorStop(0, '#f9fbe7'); // Soft lime light
+    grad.addColorStop(1, '#e8f5e9'); // Soft green light
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 800, 560);
+
+    // 2. Draw border
+    ctx.strokeStyle = '#f1c40f'; // Gold border
+    ctx.lineWidth = 10;
+    ctx.strokeRect(15, 15, 770, 530);
+
+    ctx.strokeStyle = '#2ecc71'; // Green inner line
+    ctx.lineWidth = 2;
+    ctx.strokeRect(25, 25, 750, 510);
+
+    // 3. Draw decorative corners (Gold stars)
+    ctx.fillStyle = '#f1c40f';
+    ctx.font = '24px Arial';
+    ctx.fillText('⭐', 35, 60);
+    ctx.fillText('⭐', 735, 60);
+    ctx.fillText('⭐', 35, 520);
+    ctx.fillText('⭐', 735, 520);
+
+    // 4. Certificate Header
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#1b5e20';
+    ctx.font = "bold 32px 'Mitr', 'Sarabun', sans-serif";
+    ctx.fillText('เกียรติบัตรผู้เชี่ยวชาญการปลูกกล้วย 🍌', 400, 90);
+
+    ctx.fillStyle = '#7f8c8d';
+    ctx.font = "16px 'Sarabun', sans-serif";
+    ctx.fillText('ขอมอบเกียรติบัตรฉบับนี้เพื่อแสดงว่า', 400, 140);
+
+    // 5. Student Name (Large and bold)
+    ctx.fillStyle = '#27ae60';
+    ctx.font = "bold 38px 'Mitr', 'Sarabun', sans-serif";
+    ctx.fillText(name, 400, 210);
+
+    // 6. Student Room & Number
+    ctx.fillStyle = '#2c3e50';
+    ctx.font = "bold 20px 'Sarabun', sans-serif";
+    ctx.fillText(`ชั้นเรียน ป.${room}   เลขที่ ${no}`, 400, 260);
+
+    // 7. Achievement Text
+    ctx.fillStyle = '#555';
+    ctx.font = "18px 'Sarabun', sans-serif";
+    ctx.fillText('ได้ผ่านการทดสอบวัดความรู้อัลกอริทึมขั้นตอนวิธีเรื่องการปลูกกล้วย', 400, 315);
+    ctx.fillText('สำหรับระดับชั้นประถมศึกษาปีที่ 4 ด้วยคะแนนยอดเยี่ยม', 400, 345);
+
+    // 8. Score Badge (Big gold block)
+    ctx.fillStyle = '#f39c12';
+    ctx.font = "bold 24px 'Mitr', 'Sarabun', sans-serif";
+    ctx.fillText(`ได้คะแนน ${score} เต็ม 5 คะแนน`, 400, 405);
+
+    // 9. Signatures
+    ctx.strokeStyle = '#bdc3c7';
+    ctx.lineWidth = 1.5;
+    
+    // Teacher Signature Line
+    ctx.beginPath();
+    ctx.moveTo(150, 480);
+    ctx.lineTo(320, 480);
+    ctx.stroke();
+
+    // Mascot Signature Line
+    ctx.beginPath();
+    ctx.moveTo(480, 480);
+    ctx.lineTo(650, 480);
+    ctx.stroke();
+
+    ctx.fillStyle = '#7f8c8d';
+    ctx.font = "italic 15px 'Sarabun', sans-serif";
+    ctx.fillText('(ลงชื่อ) ........................................', 235, 470);
+    ctx.fillText('คุณครูผู้สอนประจำวิชา', 235, 500);
+
+    ctx.fillStyle = '#27ae60';
+    ctx.font = "bold 16px 'Mitr', sans-serif";
+    ctx.fillText('พี่กล้วยหอม 🍌', 565, 465);
+    ctx.fillStyle = '#7f8c8d';
+    ctx.font = "italic 15px 'Sarabun', sans-serif";
+    ctx.fillText('ผู้ช่วยสอนการคำนวณกล้วยๆ', 565, 500);
+
+    // Callback with image URL and Blob
+    canvas.toBlob((blob) => {
+      const dataUrl = canvas.toDataURL('image/png');
+      callback(dataUrl, blob);
+    }, 'image/png');
+  }
+
+  function submitScoreAndCertificateDirectly(certificateBlob, score) {
+    const btnSubmit = document.getElementById('btn-submit-score-cloud');
+    const statusText = document.getElementById('submit-cloud-status');
+    
+    if (!teacherSystemUrl) {
+      statusText.style.color = '#e74c3c';
+      statusText.textContent = '❌ ไม่พบข้อมูลลิงก์ระบบส่งคะแนนของคุณครู กรุณาให้นักเรียนยื่น QR Code ด้านล่างนี้ให้คุณครูสแกนลงคะแนนแทนจ้า';
+      return;
+    }
+
+    btnSubmit.disabled = true;
+    btnSubmit.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>กำลังอัปโหลดส่งงาน...</span>';
+    statusText.style.color = 'var(--text-muted)';
+    statusText.textContent = '⏳ กำลังอัปโหลดข้อมูลคะแนนและไฟล์เกียรติบัตรไปยังเครื่องคุณครู...';
+
+    const formData = new FormData();
+    formData.append('student_id', ''); 
+    formData.append('name', state.quiz.studentInfo.name);
+    formData.append('room', state.quiz.studentInfo.room);
+    formData.append('no', state.quiz.studentInfo.no);
+    formData.append('score', score);
+    formData.append('assignment_id', 'BANANA01');
+    formData.append('file', certificateBlob, `เกียรติบัตร_${state.quiz.studentInfo.name.replace(/\s+/g, '_')}.png`);
+
+    fetch(teacherSystemUrl, {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('HTTP error ' + response.status);
+      }
+      return response.json();
+    })
+    .then(data => {
+      if (data.success) {
+        playSound('success');
+        btnSubmit.style.backgroundColor = '#2ecc71';
+        btnSubmit.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>ส่งผลงานและคะแนนสำเร็จแล้ว! 🎉</span>';
+        statusText.style.color = '#27ae60';
+        statusText.textContent = '✔️ ระบบส่งงานคุณครูบันทึกคะแนนสอบ 5 คะแนน และไฟล์ภาพเกียรติบัตรของเด็กๆ เรียบร้อยแล้วจ้า คุณครูไม่ต้องสแกนแล้วนะครับ!';
+        speakThai("ส่งผลงานและคะแนนเข้าระบบคุณครูสำเร็จแล้วจ้า");
+      } else {
+        throw new Error(data.message || 'บันทึกล้มเหลว');
+      }
+    })
+    .catch(err => {
+      console.error('Submit failed:', err);
+      playSound('wrong');
+      btnSubmit.style.backgroundColor = '#e74c3c';
+      btnSubmit.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> <span>ส่งออนไลน์ล้มเหลว (ให้คุณครูสแกนแทน)</span>';
+      statusText.style.color = '#e74c3c';
+      statusText.textContent = '❌ ไม่สามารถเชื่อมต่อกับเครื่องคุณครูได้โดยตรง (เครื่องครูอาจออฟไลน์อยู่) \nให้นักเรียนยื่นคิวอาร์โค้ดด้านล่างนี้ให้คุณครูสแกนลงคะแนนแทนจ้า 📱';
+      speakThai("ส่งออนไลน์ล้มเหลว ให้คุณครูสแกนคิวอาร์โค้ดแทนนะคะ");
+    });
+  }
+
   function showQuizResults() {
     playSound('success');
     quizScreenQuestion.classList.remove('active');
@@ -979,6 +1132,33 @@ document.addEventListener('DOMContentLoaded', () => {
     achievementBadge.innerHTML = badgeText;
     
     speakThai(title + " " + resultSummary.textContent);
+
+    const studentName = state.quiz.studentInfo.name || 'ผู้เรียน';
+    const studentRoom = state.quiz.studentInfo.room || 'ป.4';
+    const studentNo = state.quiz.studentInfo.no || '-';
+
+    // วาดเกียรติบัตรและผูกการทำงานปุ่มส่งตรงเข้าหลังบ้านครู
+    const certificateSection = document.getElementById('certificate-section');
+    const certificateImg = document.getElementById('certificate-img');
+    const btnSubmitScoreCloud = document.getElementById('btn-submit-score-cloud');
+    const submitCloudStatus = document.getElementById('submit-cloud-status');
+
+    if (certificateSection && certificateImg) {
+      certificateSection.classList.remove('hide');
+      submitCloudStatus.textContent = '';
+      btnSubmitScoreCloud.disabled = false;
+      btnSubmitScoreCloud.style.backgroundColor = 'var(--primary-green-dark)';
+      btnSubmitScoreCloud.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>ส่งคะแนนและเกียรติบัตรเข้าระบบของคุณครู</span>';
+
+      drawCertificateCanvas(studentName, studentRoom, studentNo, finalScore, (dataUrl, blob) => {
+        certificateImg.src = dataUrl;
+
+        // เชื่อมโยงปุ่มคลิกอัปโหลดตรง
+        btnSubmitScoreCloud.onclick = () => {
+          submitScoreAndCertificateDirectly(blob, finalScore);
+        };
+      });
+    }
 
     // ==========================================
     // ตรรกะสร้าง QR Code ส่งคะแนนเข้าระบบคุณครู

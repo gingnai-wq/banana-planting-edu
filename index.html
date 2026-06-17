@@ -349,13 +349,25 @@
             <!-- Medal label -->
           </div>
 
+          <!-- Certificate Display Section -->
+          <div class="certificate-section hide" id="certificate-section" style="margin: 20px 0; text-align: center; width: 100%; max-width: 500px;">
+            <h4 style="font-family: var(--font-family-title); color: var(--primary-green-dark); margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;"><i class="fa-solid fa-award"></i> เกียรติบัตรสุดน่ารักของเด็กๆ</h4>
+            <div class="certificate-wrapper" style="box-shadow: 0 8px 25px rgba(0,0,0,0.15); border-radius: 12px; overflow: hidden; margin-bottom: 15px; border: 3px solid #f1c40f;">
+              <img id="certificate-img" src="" alt="เกียรติบัตร" style="width: 100%; height: auto; display: block;" />
+            </div>
+            <button class="quiz-action-btn" id="btn-submit-score-cloud" style="background-color: var(--primary-green-dark); width: 100%; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: bold;">
+              <i class="fa-solid fa-paper-plane"></i> <span>ส่งคะแนนและเกียรติบัตรเข้าระบบของคุณครู</span>
+            </button>
+            <p id="submit-cloud-status" class="helper-text" style="font-weight: 500; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;"></p>
+          </div>
+
           <!-- QR Code Section -->
           <div class="qr-code-section glass hide" id="qr-code-section">
-            <h4><i class="fa-solid fa-qrcode animate-pulse"></i> สแกนเพื่อส่งคะแนนเข้าสู่ระบบ</h4>
+            <h4><i class="fa-solid fa-qrcode animate-pulse"></i> หรือสแกนด่วนเพื่อส่งคะแนนเข้าสู่ระบบ</h4>
             <div class="qr-code-wrapper" id="qr-code-image-container">
               <!-- Image injected by JS -->
             </div>
-            <p class="qr-code-note">ให้นักเรียนสแกนคิวอาร์โค้ดด้านบนนี้เพื่อบันทึกคะแนนเข้าสู่ระบบส่งงาน</p>
+            <p class="qr-code-note">หากปุ่มส่งด้านบนใช้ไม่ได้ ให้นักเรียนยื่นคิวอาร์โค้ดนี้ให้คุณครูสแกนลงคะแนนแทนจ้า</p>
           </div>
 
           <!-- Teacher Settings Panel -->
